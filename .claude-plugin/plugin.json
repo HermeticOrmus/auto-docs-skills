@@ -1,0 +1,12 @@
+{
+  "name": "auto-docs",
+  "description": "Generates and maintains project documentation from the code: README, API reference, architecture notes, setup docs. Re-runnable to keep docs in sync after refactors.",
+  "author": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "homepage": "https://github.com/HermeticOrmus/auto-docs-skills",
+  "repository": "https://github.com/HermeticOrmus/auto-docs-skills",
+  "license": "MIT",
+  "keywords": ["documentation", "docs", "readme", "api-reference", "skills"]
+}
