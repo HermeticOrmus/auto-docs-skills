@@ -19,6 +19,8 @@
 
 A documentation protocol packaged as a `CLAUDE.md`, a Claude Code skill, a `/auto-docs` slash command, and a Cursor rule. Point it at a project and it reads the code, then writes or refreshes the docs the project needs.
 
+Install it with one line: see [Install](#install).
+
 ## The problem
 
 Documentation rots. Code changes on every commit; docs change when someone remembers. The gap widens until the README describes a project that no longer exists, and the people who pay for that gap are the new contributors who trust the docs and lose a day discovering they were wrong.
@@ -40,7 +42,38 @@ It documents the public surface and skips the noise: private helpers, self-evide
 
 ## Install
 
-### As a project CLAUDE.md
+### One line, as a Claude Code plugin
+
+This repo is a plugin marketplace with one plugin, `auto-docs`. Run this in a shell:
+
+```bash
+claude plugin install auto-docs --marketplace HermeticOrmus/auto-docs-skills
+```
+
+It adds the marketplace and installs the plugin in one step (Claude Code 2.1.292 or later). The skill then runs as `/auto-docs:auto-docs` in any project.
+
+On an older Claude Code, the same install in two steps:
+
+```bash
+claude plugin marketplace add HermeticOrmus/auto-docs-skills
+claude plugin install auto-docs@auto-docs-skills
+```
+
+### One line, with the `skills` CLI
+
+The [`skills`](https://skills.sh/docs) CLI of the open agent skills ecosystem reads the same `skills/` directory. Run this in the project that should get the skill:
+
+```bash
+npx skills add HermeticOrmus/auto-docs-skills
+```
+
+It copies the skill to `.agents/skills/auto-docs` in that project and links it for Claude Code under `.claude/skills/`. To see what it would install first:
+
+```bash
+npx skills add HermeticOrmus/auto-docs-skills --list
+```
+
+### Manual: as a project CLAUDE.md
 
 Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks it up automatically. Merge with existing project instructions if any.
 
@@ -48,20 +81,22 @@ Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks 
 curl -o CLAUDE.md https://raw.githubusercontent.com/HermeticOrmus/auto-docs-skills/main/CLAUDE.md
 ```
 
-### As a Claude Code skill
+### Manual: as a Claude Code skill
 
 The same protocol is packaged as a skill under [`skills/auto-docs/`](skills/auto-docs/). Copy or symlink it into `~/.claude/skills/`:
 
 ```bash
 git clone https://github.com/HermeticOrmus/auto-docs-skills
+mkdir -p ~/.claude/skills
 ln -s "$PWD/auto-docs-skills/skills/auto-docs" ~/.claude/skills/auto-docs
 ```
 
-### As a `/auto-docs` slash command
+### Manual: as a `/auto-docs` slash command
 
 Copy the protocol into your Claude Code commands directory to invoke it as `/auto-docs`:
 
 ```bash
+mkdir -p ~/.claude/commands
 curl -o ~/.claude/commands/auto-docs.md https://raw.githubusercontent.com/HermeticOrmus/auto-docs-skills/main/CLAUDE.md
 ```
 

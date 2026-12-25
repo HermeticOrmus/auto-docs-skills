@@ -1,0 +1,15 @@
+{
+  "name": "auto-docs-skills",
+  "description": "One plugin: the auto-docs skill for Claude Code.",
+  "owner": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "plugins": [
+    {
+      "name": "auto-docs",
+      "source": "./",
+      "description": "Generates and maintains project documentation from the code: README, API reference, architecture notes, setup docs. Re-runnable to keep docs in sync after refactors."
+    }
+  ]
+}
