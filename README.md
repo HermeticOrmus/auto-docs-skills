@@ -50,7 +50,7 @@ This repo is a plugin marketplace with one plugin, `auto-docs`. Run this in a sh
 claude plugin install auto-docs --marketplace HermeticOrmus/auto-docs-skills
 ```
 
-It adds the marketplace and installs the plugin in one step (Claude Code 2.1.275 or later). The skill then runs as `/auto-docs:auto-docs` in any project.
+It adds the marketplace and installs the plugin in one step (Claude Code 2.1.292 or later). The skill then runs as `/auto-docs:auto-docs` in any project.
 
 On an older Claude Code, the same install in two steps:
 
